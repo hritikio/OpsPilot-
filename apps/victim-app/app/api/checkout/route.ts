@@ -16,7 +16,7 @@ export async function POST(request: Request) {
       (sum, item) => sum + item.price * item.qty,
       0,
     );
-
+    // if no coupon sent then coupon.percent will throw an error 
     const discount = coupon.percent ? (subtotal * coupon.percent) / 100 : 0;
 
     return NextResponse.json({
