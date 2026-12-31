@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { logError } from "@/lib/logger";
 
 function slowDatabaseQuery() {
-  return new Promise((resolve, reject) => {
+  return new Promise((resolve) => {
     setTimeout(() => {
       resolve([
         {
@@ -34,8 +34,3 @@ export async function GET() {
   }
 }
 
-export async function POST(request: Request) {
-  try {
-    const body = await request.json();
-  } catch (e) {}
-}
