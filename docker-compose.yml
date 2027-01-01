@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:16
+    container_name: opspilot-db
+    environment:
+      - POSTGRES_USER=opspilot
+      - POSTGRES_PASSWORD=opspilot
+      - POSTGRES_DB=opspilot
+    ports:
+      - "5432:5432"
+    volumes:
+      - opspilot-data:/var/lib/postgresql/data
+    
+volumes:
+  opspilot-data:
